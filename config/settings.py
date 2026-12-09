@@ -37,14 +37,13 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
-# Allow Railway's auto-generated domain automatically
-RAILWAY_STATIC_URL = os.environ.get("RAILWAY_STATIC_URL", "")
-if RAILWAY_STATIC_URL:
-    ALLOWED_HOSTS.append(RAILWAY_STATIC_URL)
+# Allow Render's auto-generated domain automatically
+ALLOWED_HOSTS += [".onrender.com"]
 
 CSRF_TRUSTED_ORIGINS = [
-    f"https://{host}" for host in ALLOWED_HOSTS if host not in ("localhost", "127.0.0.1")
-]
+    f"https://{host}" for host in ALLOWED_HOSTS
+    if host not in ("localhost", "127.0.0.1") and not host.startswith(".")
+] + ["https://*.onrender.com"]
 
 
 # Application definition
