@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: ruth-kebaso-portfolio
+    runtime: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn config.wsgi --log-file -"
+    plan: free
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_ALLOWED_HOSTS
+        fromService:
+          type: web
+          name: ruth-kebaso-portfolio
+          property: host
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ruth-portfolio-db
+          property: connectionString
+
+databases:
+  - name: ruth-portfolio-db
+    plan: free
