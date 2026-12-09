@@ -76,8 +76,14 @@ a {
 
 .site-nav .nav-link:hover,
 .site-nav .nav-link:focus,
-.site-nav .nav-link.show {
+.site-nav .nav-link.show,
+.site-nav .nav-link.active {
     color: var(--paper);
+}
+
+.site-nav .nav-link.active {
+    font-weight: 600;
+    border-bottom: 2px solid var(--sage);
 }
 
 .site-nav .nav-contact {
@@ -90,27 +96,6 @@ a {
 .site-nav .nav-contact:focus {
     color: var(--forest);
     background: var(--paper);
-}
-
-.site-nav .dropdown-menu {
-    min-width: 220px;
-    padding: .5rem;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    box-shadow: 0 16px 35px rgba(18, 48, 41, .12);
-}
-
-.site-nav .dropdown-item {
-    padding: .6rem .75rem;
-    border-radius: 6px;
-    color: var(--ink);
-    font-size: .9rem;
-}
-
-.site-nav .dropdown-item:hover,
-.site-nav .dropdown-item:focus {
-    color: var(--forest);
-    background: var(--cream);
 }
 
 .hero-section {

@@ -1,0 +1,58 @@
+{% extends "admin/base.html" %}
+
+{% block branding %}
+<div id="site-name">
+    <a href="{% url 'admin:index' %}">{{ site_header }}</a>
+</div>
+{% endblock %}
+
+{% block nav-global %}
+<div class="portfolio-nav-bar">
+    <span class="portfolio-nav-label">Jump to section:</span>
+    <a href="/admin/portfolio/profile/">🏠 Home &amp; About me</a>
+    <a href="/admin/portfolio/skill/">🛠 Skills</a>
+    <a href="/admin/portfolio/education/">🎓 Education</a>
+    <a href="/admin/portfolio/certification/">📜 Certifications</a>
+    <a href="/admin/portfolio/workexperience/">💼 Employment history</a>
+    <a href="/admin/portfolio/project/">🗂 Projects</a>
+    <a href="/admin/portfolio/contactmessage/">✉️ Contact messages</a>
+    <a href="/" target="_blank" class="portfolio-nav-view">👁 View site</a>
+</div>
+
+<style>
+.portfolio-nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 2px;
+    padding: 10px 16px;
+    background: #0d2b24;
+    border-bottom: 2px solid #248568;
+}
+.portfolio-nav-label {
+    color: #a8c5b5;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-right: 8px;
+}
+.portfolio-nav-bar a {
+    padding: 6px 13px;
+    border-radius: 999px;
+    color: rgba(255,255,255,.85);
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background .2s;
+}
+.portfolio-nav-bar a:hover {
+    background: #248568;
+    color: #fff;
+}
+.portfolio-nav-view {
+    margin-left: auto;
+    border: 1px solid rgba(168,197,181,.4) !important;
+}
+</style>
+{% endblock %}

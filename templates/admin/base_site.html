@@ -1,0 +1,31 @@
+{% extends "admin/base.html" %}
+
+{% block branding %}
+<div id="site-name">
+    <a href="{% url 'admin:index' %}">{{ site_header }}</a>
+</div>
+{% endblock %}
+
+{% block nav-sidebar %}
+<nav class="sticky" id="nav-sidebar">
+    <div class="sidebar-section">
+        <h2>Portfolio sections</h2>
+        <ul>
+            <li><a href="/admin/portfolio/profile/" {% if 'profile' in request.path %}class="selected"{% endif %}>🏠 Home &amp; About me</a></li>
+            <li><a href="/admin/portfolio/skill/" {% if 'skill' in request.path %}class="selected"{% endif %}>🛠 Skills</a></li>
+            <li><a href="/admin/portfolio/education/" {% if 'education' in request.path %}class="selected"{% endif %}>🎓 Education</a></li>
+            <li><a href="/admin/portfolio/certification/" {% if 'certification' in request.path %}class="selected"{% endif %}>📜 Certifications</a></li>
+            <li><a href="/admin/portfolio/workexperience/" {% if 'workexperience' in request.path %}class="selected"{% endif %}>💼 Employment history</a></li>
+            <li><a href="/admin/portfolio/project/" {% if 'project' in request.path %}class="selected"{% endif %}>🗂 Projects</a></li>
+            <li><a href="/admin/portfolio/contactmessage/" {% if 'contactmessage' in request.path %}class="selected"{% endif %}>✉️ Contact messages</a></li>
+        </ul>
+    </div>
+    <div class="sidebar-section">
+        <h2>Quick links</h2>
+        <ul>
+            <li><a href="/" target="_blank">👁 View live site</a></li>
+            <li><a href="/admin/">🏡 Admin home</a></li>
+        </ul>
+    </div>
+</nav>
+{% endblock %}

@@ -1,5 +1,5 @@
 from django.contrib import admin
-from django.utils.html import format_html
+from django.contrib.admin import AdminSite
 
 from .models import (
     Certification,
@@ -11,34 +11,36 @@ from .models import (
     WorkExperience,
 )
 
+# ── Custom admin site title ────────────────────────────────────────
+admin.site.site_header = "Ruth Kebaso — Portfolio Admin"
+admin.site.site_title = "Portfolio Admin"
+admin.site.index_title = "Edit your portfolio content"
 
+
+# ── 1. About me (Profile) ─────────────────────────────────────────
 @admin.register(Profile)
 class ProfileAdmin(admin.ModelAdmin):
     fieldsets = (
-        ("Your name & headline", {
-            "description": "This appears on the hero section of the homepage.",
-            "fields": ("name", "title", "tagline"),
+        ("🏠  Home — name & headline", {
+            "description": "Shown in the hero section at the top of the page.",
+            "fields": ("name", "title", "tagline", "introduction"),
         }),
-        ("Introduction (Hero section)", {
-            "description": "The short paragraph shown on the front page under your title.",
-            "fields": ("introduction",),
-        }),
-        ("About me section", {
-            "description": "The longer paragraph shown in the About section.",
+        ("👤  About me section", {
+            "description": "The paragraph shown in the About me section.",
             "fields": ("about",),
         }),
-        ("Contact details", {
+        ("📞  Contact details", {
             "fields": ("email", "phone", "location"),
         }),
-        ("Social links", {
+        ("🔗  Social links", {
             "fields": ("linkedin_url", "github_url"),
         }),
-        ("Profile image & CV", {
-            "description": "Upload your photo and CV/resume file here.",
+        ("🖼️  Profile photo & CV file", {
+            "description": "Upload your photo and CV/resume here.",
             "fields": ("profile_image", "resume"),
         }),
-        ("SEO (search engine)", {
-            "description": "Optional. Controls how your site appears in Google search results.",
+        ("🔍  SEO (optional)", {
+            "description": "Controls how your site looks in Google search results.",
             "classes": ("collapse",),
             "fields": ("seo_title", "seo_description"),
         }),
@@ -51,6 +53,69 @@ class ProfileAdmin(admin.ModelAdmin):
         return False
 
 
+# ── 2. Skills ─────────────────────────────────────────────────────
+@admin.register(Skill)
+class SkillAdmin(admin.ModelAdmin):
+    list_display = ("name", "category", "display_order")
+    list_filter = ("category",)
+    list_editable = ("category", "display_order")
+    search_fields = ("name",)
+    ordering = ("category", "display_order", "name")
+    fieldsets = (
+        ("Skill", {
+            "description": (
+                "Category guide → Technical: IT support, Excel, Power BI, Tableau, networking, cloud, cybersecurity. "
+                "Professional: communication, problem solving, teamwork, etc."
+            ),
+            "fields": ("name", "category", "display_order"),
+        }),
+    )
+
+
+# ── 3. Education ──────────────────────────────────────────────────
+@admin.register(Education)
+class EducationAdmin(admin.ModelAdmin):
+    list_display = ("qualification", "institution", "field_of_study", "start_date", "end_date", "display_order")
+    list_editable = ("display_order",)
+    search_fields = ("qualification", "institution", "field_of_study")
+    ordering = ("display_order",)
+    fieldsets = (
+        ("Qualification", {
+            "fields": ("qualification", "field_of_study", "institution"),
+        }),
+        ("Dates", {
+            "description": "Any format works — e.g. '2019' or 'Sep 2019'.",
+            "fields": ("start_date", "end_date"),
+        }),
+        ("Additional details", {
+            "fields": ("details",),
+        }),
+        ("Display order", {
+            "description": "Lower number = shown first on the page.",
+            "fields": ("display_order",),
+        }),
+    )
+
+
+# ── 4. Certifications & training ──────────────────────────────────
+@admin.register(Certification)
+class CertificationAdmin(admin.ModelAdmin):
+    list_display = ("name", "issuer", "date_awarded", "display_order")
+    list_editable = ("display_order",)
+    search_fields = ("name", "issuer")
+    ordering = ("display_order",)
+    fieldsets = (
+        ("Certification details", {
+            "fields": ("name", "issuer", "date_awarded", "credential_url"),
+        }),
+        ("Display order", {
+            "description": "Lower number = shown first on the page.",
+            "fields": ("display_order",),
+        }),
+    )
+
+
+# ── 5. Employment history ─────────────────────────────────────────
 @admin.register(WorkExperience)
 class WorkExperienceAdmin(admin.ModelAdmin):
     list_display = ("role", "organization", "start_date", "end_date", "current_role", "display_order")
@@ -63,7 +128,7 @@ class WorkExperienceAdmin(admin.ModelAdmin):
             "fields": ("role", "organization", "location", "current_role"),
         }),
         ("Dates", {
-            "description": "Use any format, e.g. 'Jan 2022' or '2022'.",
+            "description": "Any format works — e.g. 'Jan 2022' or '2022'. Leave end date blank if current role.",
             "fields": ("start_date", "end_date"),
         }),
         ("Responsibilities & achievements", {
@@ -71,12 +136,13 @@ class WorkExperienceAdmin(admin.ModelAdmin):
             "fields": ("responsibilities",),
         }),
         ("Display order", {
-            "description": "Lower number = shown first. Set to 0 for most recent job.",
+            "description": "Lower number = shown first. Use 0 for your most recent job.",
             "fields": ("display_order",),
         }),
     )
 
 
+# ── 6. Projects ───────────────────────────────────────────────────
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
     list_display = ("title", "technologies", "featured", "display_order")
@@ -92,7 +158,7 @@ class ProjectAdmin(admin.ModelAdmin):
             "fields": ("github_url", "demo_url"),
         }),
         ("Image", {
-            "description": "Optional screenshot or preview image.",
+            "description": "Optional screenshot or preview image for the project card.",
             "fields": ("image",),
         }),
         ("Display", {
@@ -101,63 +167,7 @@ class ProjectAdmin(admin.ModelAdmin):
     )
 
 
-@admin.register(Skill)
-class SkillAdmin(admin.ModelAdmin):
-    list_display = ("name", "category", "display_order")
-    list_filter = ("category",)
-    list_editable = ("category", "display_order")
-    search_fields = ("name",)
-    ordering = ("category", "display_order", "name")
-    fieldsets = (
-        (None, {
-            "description": (
-                "Technical skills: IT support, Excel, Power BI, Tableau, networking, cloud, cybersecurity, etc.\n"
-                "Professional skills: communication, problem solving, teamwork, etc."
-            ),
-            "fields": ("name", "category", "display_order"),
-        }),
-    )
-
-
-@admin.register(Education)
-class EducationAdmin(admin.ModelAdmin):
-    list_display = ("qualification", "institution", "field_of_study", "start_date", "end_date", "display_order")
-    list_editable = ("display_order",)
-    search_fields = ("qualification", "institution", "field_of_study")
-    ordering = ("display_order",)
-    fieldsets = (
-        ("Qualification", {
-            "fields": ("qualification", "field_of_study", "institution"),
-        }),
-        ("Dates", {
-            "description": "Use any format, e.g. '2019' or 'Sep 2019'.",
-            "fields": ("start_date", "end_date"),
-        }),
-        ("Additional details", {
-            "fields": ("details",),
-        }),
-        ("Display order", {
-            "fields": ("display_order",),
-        }),
-    )
-
-
-@admin.register(Certification)
-class CertificationAdmin(admin.ModelAdmin):
-    list_display = ("name", "issuer", "date_awarded", "display_order")
-    list_editable = ("display_order",)
-    search_fields = ("name", "issuer")
-    ordering = ("display_order",)
-    fieldsets = (
-        ("Certification details", {
-            "fields": ("name", "issuer", "date_awarded", "credential_url"),
-        }),
-        ("Display order", {
-            "fields": ("display_order",),
-        }),
-    )
-
-
+# ── 7. Contact messages (read-only inbox) ─────────────────────────
 @admin.register(ContactMessage)
 class ContactMessageAdmin(admin.ModelAdmin):
     list_display = ("subject", "name", "email", "created_at", "is_read")

@@ -25,25 +25,13 @@
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
-            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
                 <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#about" role="button" data-bs-toggle="dropdown"
-                       aria-expanded="false">About</a>
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#about">About me</a></li>
-                        <li><a class="dropdown-item" href="#skills">Skills</a></li>
-                        <li><a class="dropdown-item" href="#education">Education</a></li>
-                        <li><a class="dropdown-item" href="#certifications">Certifications &amp; training</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#experience" role="button" data-bs-toggle="dropdown"
-                       aria-expanded="false">Experience</a>
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#experience">Employment history</a></li>
-                    </ul>
-                </li>
+                <li class="nav-item"><a class="nav-link" href="#about">About me</a></li>
+                <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+                <li class="nav-item"><a class="nav-link" href="#experience">Employment history</a></li>
                 <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
                 <li class="nav-item ms-lg-2"><a class="nav-link nav-contact" href="#contact">Contact</a></li>
             </ul>
@@ -65,7 +53,7 @@
                         {{ profile.introduction|default:"I’m a dedicated professional who values thoughtful work, continuous learning, and meaningful impact." }}
                     </p>
                     <div class="d-flex flex-wrap gap-3 hero-actions">
-                        <a class="btn btn-forest" href="#projects">View portfolio <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i></a>
+                        <a class="btn btn-forest" href="#experience">Employment history <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i></a>
                         <a class="btn btn-outline-forest" href="#contact">Contact me</a>
                         {% if profile.resume %}
                             <a class="btn btn-text" href="{{ profile.resume.url }}" download>Download CV <i class="bi bi-download ms-1" aria-hidden="true"></i></a>
